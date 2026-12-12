@@ -83,7 +83,6 @@
   <p class="hint" id="hint"></p>
   <div class="actions">
     <button id="replay">REPLAY</button>
-    <label class="btn">TEST PHOTOS<input type="file" id="picker" accept="image/*" multiple hidden></label>
   </div>
 </section>
 
@@ -91,11 +90,11 @@
   // ========== EDIT THIS PART ==========
   const WORDS = ["HAPPY", "BIRTHDAY", "DEBORAH", "MAREESE", "CALLAGAN", "NARAG", "❤"];
   const PHOTOS = [
-    { file: "22.jpg", caption: "Sweet memories ✨" },
-    { file: "33.jpg", caption: "That beautiful smile 😊" },
-    { file: "45.jpg", caption: "Good times together 🥳" },
-    { file: "11111.jpg", caption: "Forever grateful 💕" },
-    { file: "pat.jpg", caption: "Cheers to another year 🎂" }
+    { file: "photo1.jpg", caption: "Sweet memories ✨" },
+    { file: "photo2.jpg", caption: "That beautiful smile 😊" },
+    { file: "photo3.jpg", caption: "Good times together 🥳" },
+    { file: "photo4.jpg", caption: "Forever grateful 💕" },
+    { file: "photo5.jpg", caption: "Cheers to another year 🎂" }
   ];
   const LAST_PAGE = "Happy birthday, Deborah! May your day be full of love, joy and cake. 🎂💗";
   // ====================================
@@ -214,12 +213,6 @@
     }
   }
 
-  // Try photos from your device (only visible to you)
-  $("picker").onchange = e => {
-    const images = book.querySelectorAll("img");
-    [...e.target.files].slice(0, 5).forEach((file, i) => images[i].src = URL.createObjectURL(file));
-    turnTo(1);
-  };
 
   $("open").onclick = play;
   $("replay").onclick = play;
